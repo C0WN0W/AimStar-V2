@@ -1,10 +1,8 @@
 #include "OS-ImGui_External.h"
-#include "../MenuConfig.hpp"
 
 // D3D11 Device
 namespace OSImGui
 {
-#ifdef _CONSOLE
     bool D3DDevice::CreateDeviceD3D(HWND hWnd)
     {
         DXGI_SWAP_CHAIN_DESC sd;
@@ -27,7 +25,7 @@ namespace OSImGui
         D3D_FEATURE_LEVEL featureLevel;
         const D3D_FEATURE_LEVEL featureLevelArray[2] = { D3D_FEATURE_LEVEL_11_0, D3D_FEATURE_LEVEL_10_0, };
         HRESULT res = D3D11CreateDeviceAndSwapChain(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, createDeviceFlags, featureLevelArray, 2, D3D11_SDK_VERSION, &sd, &g_pSwapChain, &g_pd3dDevice, &featureLevel, &g_pd3dDeviceContext);
-        if (res == DXGI_ERROR_UNSUPPORTED) // Try high-performance WARP software driver if hardware is not available.
+        if (res == DXGI_ERROR_UNSUPPORTED)
             res = D3D11CreateDeviceAndSwapChain(NULL, D3D_DRIVER_TYPE_WARP, NULL, createDeviceFlags, featureLevelArray, 2, D3D11_SDK_VERSION, &sd, &g_pSwapChain, &g_pd3dDevice, &featureLevel, &g_pd3dDeviceContext);
         if (res != S_OK)
             return false;
@@ -58,16 +56,16 @@ namespace OSImGui
     {
         if (g_mainRenderTargetView) { g_mainRenderTargetView->Release(); g_mainRenderTargetView = NULL; }
     }
-#endif
 }
 
 // OSImGui External
 namespace OSImGui
 {
+#ifndef OSIMGUI_INTERNAL
 
     LRESULT WINAPI WndProc_External(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-    void OSImGui_External::NewWindow(std::string WindowName, Vec2 WindowSize, std::function<void()> CallBack)
+    void OSImGui_External::NewWindow(std::string WindowName, Vec2 WindowSize, std::function<void()> CallBack, bool Transparent)
     {
         if (!CallBack)
             throw OSException("CallBack is empty");
@@ -79,6 +77,10 @@ namespace OSImGui
         Window.ClassName = "WindowClass";
         Window.wClassName = StringToWstring(Window.ClassName);
         Window.Size = WindowSize;
+        Window.Transparent = Transparent;
+
+        if(Window.Transparent)
+            Window.BgColor = ImColor(0, 0, 0, 0);
 
         Type = NEW;
         CallBackFn = CallBack;
@@ -97,18 +99,19 @@ namespace OSImGui
         MainLoop();
     }
 
-    void  OSImGui_External::AttachAnotherWindow(std::string DestWindowName, std::string DestWindowClassName, std::function<void()> CallBack)
+    void  OSImGui_External::Attach(std::string DestWindowName, std::string DestWindowClassName, std::function<void()> CallBack)
     {
         if (!CallBack)
             throw OSException("CallBack is empty");
         if (DestWindowName.empty() && DestWindowClassName.empty())
             throw OSException("DestWindowName and DestWindowClassName are empty");
 
-        Window.Name = "Zekamashi External";
+        Window.Name = "Window";
         Window.wName = StringToWstring(Window.Name);
         Window.ClassName = "WindowClass";
         Window.wClassName = StringToWstring(Window.ClassName);
         Window.BgColor = ImColor(0, 0, 0, 0);
+        Window.Transparent = true;
 
         DestWindow.hWnd = FindWindowA(
             (DestWindowClassName.empty() ? NULL : DestWindowClassName.c_str()),
@@ -135,6 +138,79 @@ namespace OSImGui
         MainLoop();
     }
 
+    void OSImGui_External::AttachByLyric(std::string DestWindowName, std::string DestWindowClassName, std::function<void()> CallBack)
+    {
+        if (!CallBack)
+            throw OSException("CallBack is empty");
+        if (DestWindowName.empty() && DestWindowClassName.empty())
+            throw OSException("DestWindowName and DestWindowClassName are empty");
+
+        DestWindow.hWnd = FindWindowA(
+            (DestWindowClassName.empty() ? NULL : DestWindowClassName.c_str()),
+            (DestWindowName.empty() ? NULL : DestWindowName.c_str()));
+        if (DestWindow.hWnd == NULL)
+            throw OSException("DestWindow isn't exist");
+        DestWindow.Name = DestWindowName;
+        DestWindow.ClassName = DestWindowClassName;
+
+        Type = ATTACH;
+        CallBackFn = CallBack;
+        Window.BgColor = ImColor(0, 0, 0, 0);
+
+        if (!InitMusicLyricsOverlay())
+            throw OSException("Init MusicLyrics Overlay failed.");
+
+        try {
+            InitImGui(g_Device.g_pd3dDevice, g_Device.g_pd3dDeviceContext);
+        }
+        catch (OSException& e)
+        {
+            throw e;
+        }
+
+        MainLoop();
+    }
+
+    bool OSImGui_External::InitMusicLyricsOverlay()
+    {
+		// Kugou Music Lyrics Overlay
+        HWND hWnd = FindWindowW(
+            L"kugou_ui",
+            L"\x684c\x9762\x6b4c\x8bcd\x0020\x002d\x0020\x9177\x72d7\x97f3\x4e50"
+        );
+        if (!hWnd)
+            return false;
+
+        IsLyricWindow = true;
+        this->Window.hWnd = hWnd;
+
+        MARGINS margins = { -1 ,-1,-1,-1 };
+
+        DwmExtendFrameIntoClientArea(this->Window.hWnd, &margins);
+
+        SetLayeredWindowAttributes(this->Window.hWnd, 0, 255, LWA_ALPHA);
+        UpdateWindowData();
+
+        g_Device.CreateDeviceD3D(this->Window.hWnd);
+
+        ShowWindow(this->Window.hWnd, SW_SHOWNORMAL);
+        UpdateWindow(this->Window.hWnd);
+
+        return true;
+    }
+
+    void OSImGui_External::InputHandler()
+    {
+        POINT MousePos;
+        GetCursorPos(&MousePos);
+        ScreenToClient(Window.hWnd, &MousePos);
+        ImGui::GetIO().MousePos.x = static_cast<float>(MousePos.x);
+        ImGui::GetIO().MousePos.y = static_cast<float>(MousePos.y);
+
+        ImGui::GetIO().MouseDown[0] = GetAsyncKeyState(VK_LBUTTON) & 0x8000;
+        ImGui::GetIO().MouseDown[1] = GetAsyncKeyState(VK_RBUTTON) & 0x8000;
+    }
+
     bool OSImGui_External::PeekEndMessage()
     {
         MSG msg;
@@ -156,14 +232,11 @@ namespace OSImGui
                 break;
             if (Type == ATTACH)
             {
+                if (IsLyricWindow)
+                    InputHandler();
                 if (!UpdateWindowData())
                     break;
             }
-
-            if (MenuConfig::BypassOBS)
-                SetWindowDisplayAffinity(Window.hWnd, WDA_EXCLUDEFROMCAPTURE);
-            else
-                SetWindowDisplayAffinity(Window.hWnd, WDA_NONE);
 
             ImGui_ImplDX11_NewFrame();
             ImGui_ImplWin32_NewFrame();
@@ -177,24 +250,32 @@ namespace OSImGui
             g_Device.g_pd3dDeviceContext->ClearRenderTargetView(g_Device.g_mainRenderTargetView, clear_color_with_alpha);
             ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
-            g_Device.g_pSwapChain->Present(0, 0); // Present with vs
+            g_Device.g_pSwapChain->Present(1, 0); // Present with vs
         }
         CleanImGui();
     }
 
     bool OSImGui_External::CreateMyWindow()
     {
+        ImGui_ImplWin32_EnableDpiAwareness();
+
         WNDCLASSEXW wc = { sizeof(wc), CS_CLASSDC, WndProc_External, 0L, 0L, GetModuleHandle(NULL), NULL, NULL, NULL, NULL, Window.wClassName.c_str(), NULL };
         RegisterClassExW(&wc);
         if (Type == ATTACH)
         {
-            Window.hWnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW, Window.wClassName.c_str(), Window.wName.c_str(), WS_POPUP, CW_USEDEFAULT, CW_USEDEFAULT, 100, 100, NULL, NULL, GetModuleHandle(NULL), NULL);
-            SetLayeredWindowAttributes(Window.hWnd, 0, 255, LWA_ALPHA);
+            Window.hWnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TRANSPARENT, Window.wClassName.c_str(), Window.wName.c_str(), WS_POPUP, CW_USEDEFAULT, CW_USEDEFAULT, 100, 100, NULL, NULL, GetModuleHandle(NULL), NULL);
         }
         else
         {
-            Window.hWnd = CreateWindowW(Window.wClassName.c_str(), Window.wName.c_str(), WS_OVERLAPPED | WS_MINIMIZEBOX | WS_SYSMENU, (int)Window.Pos.x, (int)Window.Pos.y, (int)Window.Size.x, (int)Window.Size.y, NULL, NULL, wc.hInstance, NULL);
+            if(Window.Transparent)
+                Window.hWnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TRANSPARENT, Window.wClassName.c_str(), Window.wName.c_str(), WS_POPUP, (int)Window.Pos.x, (int)Window.Pos.y, (int)Window.Size.x, (int)Window.Size.y, NULL, NULL, wc.hInstance, NULL);
+            else
+                Window.hWnd = CreateWindowW(Window.wClassName.c_str(), Window.wName.c_str(), WS_OVERLAPPED | WS_MINIMIZEBOX | WS_SYSMENU, (int)Window.Pos.x, (int)Window.Pos.y, (int)Window.Size.x, (int)Window.Size.y, NULL, NULL, wc.hInstance, NULL);
         }
+
+        if(Window.Transparent)
+            SetLayeredWindowAttributes(Window.hWnd, 0, 255, LWA_ALPHA);
+
         Window.hInstance = wc.hInstance;
 
         if (!g_Device.CreateDeviceD3D(Window.hWnd))
@@ -229,17 +310,20 @@ namespace OSImGui
 
         SetWindowPos(Window.hWnd, HWND_TOPMOST, (int)Window.Pos.x, (int)Window.Pos.y, (int)Window.Size.x, (int)Window.Size.y, SWP_SHOWWINDOW);
 
-        // ¿ØÖÆ´°¿Ú×´Ì¬ÇÐ»»
-        POINT MousePos;
-        GetCursorPos(&MousePos);
-        ScreenToClient(Window.hWnd, &MousePos);
-        ImGui::GetIO().MousePos.x = static_cast<float>(MousePos.x);
-        ImGui::GetIO().MousePos.y = static_cast<float>(MousePos.y);
+        if (!IsLyricWindow)
+        {
+            POINT MousePos;
+            GetCursorPos(&MousePos);
+            ScreenToClient(Window.hWnd, &MousePos);
+            ImGui::GetIO().MousePos.x = static_cast<float>(MousePos.x);
+            ImGui::GetIO().MousePos.y = static_cast<float>(MousePos.y);
 
-        if (ImGui::GetIO().WantCaptureMouse)
-            SetWindowLong(Window.hWnd, GWL_EXSTYLE, GetWindowLong(Window.hWnd, GWL_EXSTYLE) & (~WS_EX_LAYERED));
-        else
-            SetWindowLong(Window.hWnd, GWL_EXSTYLE, GetWindowLong(Window.hWnd, GWL_EXSTYLE) | WS_EX_LAYERED);
+            if (ImGui::GetIO().WantCaptureMouse)
+                SetWindowLong(Window.hWnd, GWL_EXSTYLE, GetWindowLong(Window.hWnd, GWL_EXSTYLE) & (~WS_EX_LAYERED));
+            else
+                SetWindowLong(Window.hWnd, GWL_EXSTYLE, GetWindowLong(Window.hWnd, GWL_EXSTYLE) | WS_EX_LAYERED);
+        }
+        
         return true;
     }
 
@@ -275,4 +359,5 @@ namespace OSImGui
         return ::DefWindowProcW(hWnd, msg, wParam, lParam);
     }
 
+#endif
 }
