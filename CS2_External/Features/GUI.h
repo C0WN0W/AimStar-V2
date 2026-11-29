@@ -310,37 +310,37 @@ namespace GUI
 		switch (MenuConfig::Theme)
 		{
 		case 0:
-			ImageID = (void*)AS_Logo;
+			ImageID = (ImU64)AS_Logo;
 			LogoSize = ImVec2(LogoW, LogoH);
 			LogoPos = MenuConfig::WCS.LogoPos;
 			MenuConfig::ButtonBorderColor = MenuConfig::WCS.BorderColor_Yellow;
 			break;
 		case 1:
-			ImageID = (void*)NL_Logo;
+			ImageID = (ImU64)NL_Logo;
 			LogoSize = ImVec2(LogoW2, LogoH2);
 			LogoPos = MenuConfig::WCS.Logo2Pos;
 			MenuConfig::ButtonBorderColor = MenuConfig::WCS.BorderColor_Purple;
 			break;
 		case 2:
-			ImageID = (void*)AW_Logo;
+			ImageID = (ImU64)AW_Logo;
 			LogoSize = ImVec2(LogoW3, LogoH3);
 			LogoPos = MenuConfig::WCS.Logo3Pos;
 			MenuConfig::ButtonBorderColor = MenuConfig::WCS.BorderColor_Red;
 			break;
 		case 3:
-			ImageID = (void*)AS_Logo;
+			ImageID = (ImU64)AS_Logo;
 			LogoSize = ImVec2(LogoW, LogoH);
 			LogoPos = MenuConfig::WCS.LogoPos;
 			MenuConfig::ButtonBorderColor = MenuConfig::WCS.BorderColor_Light;
 			break;
 		case 4:
-			ImageID = (void*)AS_Logo;
+			ImageID = (ImU64)AS_Logo;
 			LogoSize = ImVec2(LogoW, LogoH);
 			LogoPos = MenuConfig::WCS.LogoPos;
 			MenuConfig::ButtonBorderColor = MenuConfig::WCS.BorderColor_Fanta;
 			break;
 		default:
-			ImageID = (void*)AS_Logo;
+			ImageID = (ImU64)AS_Logo;
 			LogoSize = ImVec2(LogoW, LogoH);
 			LogoPos = MenuConfig::WCS.LogoPos;
 			MenuConfig::ButtonBorderColor = MenuConfig::WCS.BorderColor_Yellow;
@@ -413,7 +413,7 @@ namespace GUI
 			ImGui::SetCursorPos({ ImGui::GetCursorPosX() + 5,ImGui::GetCursorPosY() + 10});
 			tempPos1 = ImGui::GetCursorPos();
 			ImDrawList* DrawList = ImGui::GetForegroundDrawList();
-			CircleImage((void*)AvatarImage, 40);
+			CircleImage((ImU64)AvatarImage, 40);
 			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 15 + 48);
 			ImGui::SameLine();
 			ImGui::Text(XorStr("User:\n%s"), MenuConfig::UserName);
@@ -891,7 +891,6 @@ namespace GUI
 			interpolatedPos = center - factor;
 		}
 
-		ImGui::PushStyleColor(ImGuiCol_WindowShadow, ImVec4(0, 0, 0, 0));
 		ImGui::SetNextWindowPos(interpolatedPos);
 		
 		ImGui::Begin(XorStr("moe"), nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_::ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_::ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_::ImGuiWindowFlags_NoNavFocus | ImGuiWindowFlags_::ImGuiWindowFlags_NoNav);

@@ -263,10 +263,10 @@ namespace ESP
 
 	void DrawPreviewBox(const ImVec2& startPos, const ImVec2& endPos, ImColor boxColor, float rounding, float thickness, bool filled) {
 		if (filled) {
-			ImGui::GetWindowDrawList()->AddRectFilled(startPos, endPos, boxColor, rounding, ImDrawCornerFlags_All);
+			ImGui::GetWindowDrawList()->AddRectFilled(startPos, endPos, boxColor, rounding, ImDrawFlags_RoundCornersAll);
 		}
 		else {
-			ImGui::GetWindowDrawList()->AddRect(startPos, endPos, boxColor, rounding, ImDrawCornerFlags_All, thickness);
+			ImGui::GetWindowDrawList()->AddRect(startPos, endPos, boxColor, rounding, ImDrawFlags_RoundCornersAll, thickness);
 		}
 	}
 

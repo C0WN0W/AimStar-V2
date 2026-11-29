@@ -1096,14 +1096,14 @@ void Cheat()
 
 	try
 	{
-		Gui.AttachAnotherWindow(XorStr("Counter-Strike 2"), XorStr("SDL_app"), Cheats::Run);
+		Gui.Attach(XorStr("Counter-Strike 2"), XorStr("SDL_app"), Cheats::Run);
 	}
 	catch (OSImGui::OSException& e)
 	{
 		try
 		{
 			// Perfect World version
-			Gui.AttachAnotherWindow(XorStr("\u53cd\u6050\u7cbe\u82f1\uff1a\u5168\u7403\u653b\u52bf"), XorStr("SDL_app"), Cheats::Run);
+			Gui.Attach(XorStr("\u53cd\u6050\u7cbe\u82f1\uff1a\u5168\u7403\u653b\u52bf"), XorStr("SDL_app"), Cheats::Run);
 		}
 		catch (OSImGui::OSException& e)
 		{

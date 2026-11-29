@@ -206,6 +206,7 @@ namespace OSImGui
 
         if (IsItem)
             DrawList = ImGui::GetWindowDrawList();
+        // TODO: imgui.h at line 4424
         ImDrawCornerFlags rounding_corners = ImDrawCornerFlags_All;
         ImVec2 a = Pos.ToImVec2();
         ImVec2 b = { Pos.x + Size.x,Pos.y + Size.y };
@@ -235,6 +236,7 @@ namespace OSImGui
 
         if (IsItem)
             DrawList = ImGui::GetWindowDrawList();
+        // TODO: imgui.h at line 4424
         ImDrawCornerFlags rounding_corners = ImDrawCornerFlags_All;
         ImVec2 a = Pos.ToImVec2();
         ImVec2 b = { Pos.x + Size.x,Pos.y + Size.y };
@@ -243,6 +245,10 @@ namespace OSImGui
         Rounding = ImMin<float>(Rounding, fabsf(Size.y) * (((rounding_corners & ImDrawCornerFlags_Left) == ImDrawCornerFlags_Left) || ((rounding_corners & ImDrawCornerFlags_Right) == ImDrawCornerFlags_Right) ? 0.5f : 1.0f) - 1.0f);
 
         DrawList->AddRectFilledMultiColorRounded(a, b, BgColor, TopColor, TopColor, BotColor, BotColor, Rounding, rounding_corners);
+        // It must have been a method I wrote myself back then.
+        // The imgui developers certainly wouldn’t create something as useless as this.
+        // Found in archive codes, as long as a shit:
+        // IMGUI_API void  AddRectFilledMultiColorRounded(const ImVec2& p_min, const ImVec2& p_max, ImU32 bg_color, ImU32 col_upr_left, ImU32 col_upr_right, ImU32 col_bot_right, ImU32 col_bot_left, float rounding, ImDrawFlags rounding_corners);
     }
 
     void OSImGui::Line(Vec2 From, Vec2 To, ImColor Color, float Thickness, bool IsItem)
@@ -441,6 +447,9 @@ namespace OSImGui
         ImGui::Text(str_id);
     }
 
+    // Useless
+    // check the project is using thus.
+    // these method no long available in newer version ImGui
     void OSImGui::ShadowRectFilled(Vec2 Pos, Vec2 Size, ImColor RectColor, ImColor ShadowColor, float ShadowThickness, Vec2 ShadowOffset, float Rounding)
     {
         ImDrawList* DrawList = ImGui::GetBackgroundDrawList();
@@ -480,12 +489,12 @@ namespace OSImGui
         if (format == NULL)
             format = ImGui::DataTypeGetInfo(data_type)->PrintFmt;
 
-        const bool hovered = ImGui::ItemHoverable(frame_bb, id);
+        const bool hovered = ImGui::ItemHoverable(frame_bb, id, 0); // ImGuiItemFlags_None = 0
         bool temp_input_is_active = temp_input_allowed && ImGui::TempInputIsActive(id);
         if (!temp_input_is_active)
         {
             // Tabbing or CTRL-clicking on Slider turns it into an input box
-            const bool input_requested_by_tabbing = temp_input_allowed && (g.LastItemData.StatusFlags & ImGuiItemStatusFlags_FocusedByTabbing) != 0;
+            const bool input_requested_by_tabbing = temp_input_allowed && (g.LastItemData.StatusFlags & ImGuiItemStatusFlags_FocusedByTabbing) != 0; // wtf is that. i cannot find the old code
             const bool clicked = hovered && ImGui::IsMouseClicked(0, id);
             const bool make_active = (input_requested_by_tabbing || clicked || g.NavActivateId == id);
             if (make_active && clicked)
@@ -530,7 +539,7 @@ namespace OSImGui
         // Render grab
         if (grab_bb.Max.x > grab_bb.Min.x)
         {
-            window->DrawList->AddShadowCircle(grab_bb.GetCenter(), grab_radius, ImColor(30, 30, 30, 255), 9, { 0,0 });
+            window->DrawList->AddShadowCircle(grab_bb.GetCenter(), grab_radius, ImColor(30, 30, 30, 255), 9, { 0,0 }); // no longer available, plan to delete it
             window->DrawList->AddCircleFilled(grab_bb.GetCenter(), grab_radius, ImColor(220, 220, 220, 255));
         }
 
@@ -580,7 +589,7 @@ namespace OSImGui
         if (!temp_input_is_active)
         {
             // Tabbing or CTRL-clicking on Slider turns it into an input box
-            const bool input_requested_by_tabbing = temp_input_allowed && (g.LastItemData.StatusFlags & ImGuiItemStatusFlags_FocusedByTabbing) != 0;
+            const bool input_requested_by_tabbing = temp_input_allowed && (g.LastItemData.StatusFlags & ImGuiItemStatusFlags_FocusedByTabbing) != 0; // same as shit
             const bool clicked = hovered && ImGui::IsMouseClicked(0, id);
             const bool make_active = (input_requested_by_tabbing || clicked || g.NavActivateId == id);
             if (make_active && clicked)
