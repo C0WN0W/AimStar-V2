@@ -460,6 +460,7 @@ namespace Misc
 		ImGui::Begin(XorStr("Spectators"), nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_::ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_::ImGuiWindowFlags_NoNavFocus | ImGuiWindowFlags_::ImGuiWindowFlags_NoNav);
 		{
 			ImGui::SetCursorPosY(22);
+			ImGui::Dummy(ImVec2(0, 0));
 			if (!MenuConfig::ValidEntity.empty())
 			{
 				int count = 0;

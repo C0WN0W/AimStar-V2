@@ -1,28 +1,29 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2024-10-16 01:30:18.306397700 UTC
+// 2026-11-30 07:00:55.211819200 UTC
 
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 namespace cs2_dumper {
     // Module: client.dll
     namespace buttons {
-        constexpr std::ptrdiff_t attack = 0x18285E0;
-        constexpr std::ptrdiff_t attack2 = 0x1828670;
-        constexpr std::ptrdiff_t back = 0x18288B0;
-        constexpr std::ptrdiff_t duck = 0x1828B80;
-        constexpr std::ptrdiff_t forward = 0x1828820;
-        constexpr std::ptrdiff_t jump = 0x1828AF0;
-        constexpr std::ptrdiff_t left = 0x1828940;
-        constexpr std::ptrdiff_t lookatweapon = 0x1A364B0;
-        constexpr std::ptrdiff_t reload = 0x1828550;
-        constexpr std::ptrdiff_t right = 0x18289D0;
-        constexpr std::ptrdiff_t showscores = 0x1A36390;
-        constexpr std::ptrdiff_t sprint = 0x18284C0;
-        constexpr std::ptrdiff_t turnleft = 0x1828700;
-        constexpr std::ptrdiff_t turnright = 0x1828790;
-        constexpr std::ptrdiff_t use = 0x1828A60;
-        constexpr std::ptrdiff_t zoom = 0x1A36420;
+        constexpr std::ptrdiff_t attack = 0x222E980;
+        constexpr std::ptrdiff_t attack2 = 0x222EA10;
+        constexpr std::ptrdiff_t back = 0x222EC50;
+        constexpr std::ptrdiff_t duck = 0x222EF20;
+        constexpr std::ptrdiff_t forward = 0x222EBC0;
+        constexpr std::ptrdiff_t jump = 0x222EE90;
+        constexpr std::ptrdiff_t left = 0x222ECE0;
+        constexpr std::ptrdiff_t lookatweapon = 0x2574480;
+        constexpr std::ptrdiff_t reload = 0x222E8F0;
+        constexpr std::ptrdiff_t right = 0x222ED70;
+        constexpr std::ptrdiff_t showscores = 0x2574360;
+        constexpr std::ptrdiff_t sprint = 0x222E860;
+        constexpr std::ptrdiff_t turnleft = 0x222EAA0;
+        constexpr std::ptrdiff_t turnright = 0x222EB30;
+        constexpr std::ptrdiff_t use = 0x222EE00;
+        constexpr std::ptrdiff_t zoom = 0x25743F0;
     }
 }

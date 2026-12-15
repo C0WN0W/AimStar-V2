@@ -266,14 +266,21 @@ namespace ESP
 			ImGui::GetWindowDrawList()->AddRectFilled(startPos, endPos, boxColor, rounding, ImDrawFlags_RoundCornersAll);
 		}
 		else {
-			ImGui::GetWindowDrawList()->AddRect(startPos, endPos, boxColor, rounding, ImDrawFlags_RoundCornersAll, thickness);
+			ImGui::GetWindowDrawList()->AddRect(startPos, endPos, boxColor, rounding, thickness, ImDrawFlags_RoundCornersAll);
 		}
 	}
 
 	void RenderPreviewESP(ImVec4 Rect)
 	{
 
-		ImGui::PushFont(ImGui::GetIO().Fonts->Fonts[2]);
+		ImGuiIO& io = ImGui::GetIO();
+
+		IM_ASSERT(io.Fonts != nullptr);
+		IM_ASSERT(io.Fonts->Fonts.Size > 2);
+		IM_ASSERT(io.Fonts->Fonts[2] != nullptr);
+
+		ImGui::PushFont(io.Fonts->Fonts[2]);
+
 		std::string weaponIcon = GunIcon("ak47");
 
 		// box

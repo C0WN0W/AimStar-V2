@@ -28,7 +28,7 @@ void SkinChanger::SetWeaponSkin(int weaponID, DWORD64 weapon, DWORD64 weaponGame
 	ProcessMgr.WriteMemory(weapon + Offset::EconEntity.AttributeManager + Offset::WeaponBaseData.Item + Offset::EconEntity.ItemIDHigh, high);
 	
 	}
-
+/* 貌似没用到，先让编译通过
 void SkinChanger::Run(const CEntity& LocalPlayer, CGame Game)
 {
 	auto EntityList = Game.GetEntityListAddress();
@@ -65,4 +65,4 @@ void SkinChanger::Run(const CEntity& LocalPlayer, CGame Game)
 		int Mask = 2;
 		ProcessMgr.WriteMemory(ViewGameSenceNode + 0x160 + Offset::WeaponBaseData.m_MeshGroupMask, Mask);
 	}
-}
+}*/

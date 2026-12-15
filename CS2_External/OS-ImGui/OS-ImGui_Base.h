@@ -24,7 +24,7 @@ namespace OSImGui
 		void CleanupRenderTarget();
 	};
 
-	static D3DDevice g_Device;
+	inline D3DDevice g_Device;//static 放在头文件中会导致每个 .cpp 文件生成一份独立的 g_Device 实例
 
 	enum WindowType
 	{

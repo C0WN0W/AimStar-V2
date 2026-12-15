@@ -391,7 +391,7 @@ namespace Render
 
 		DrawList->AddRectFilled(RectPos,
 			{ RectPos.x + RectSize.x,RectPos.y + RectSize.y },
-			BackGroundColor, 5, 15);
+			BackGroundColor, 5, ImDrawFlags_RoundCornersAll);
 
 		float Color_Lerp_t = pow(Proportion, 2.5);
 		if (InRange(Proportion, 0.5, 1))
@@ -405,7 +405,7 @@ namespace Render
 
 		DrawList->AddRect(RectPos,
 			{ RectPos.x + RectSize.x,RectPos.y + RectSize.y },
-			FrameColor, 0, 15, 1);
+			FrameColor, 0.f, 1.f, ImDrawFlags_RoundCornersAll);
 
 		if (ShowNum)
 		{
@@ -440,7 +440,7 @@ namespace Render
 
 		DrawList->AddRectFilled(RectPos,
 			{ RectPos.x + RectSize.x,RectPos.y + RectSize.y },
-			BackGroundColor, 5, 15);
+			BackGroundColor, 5, ImDrawFlags_RoundCornersAll);
 
 		if (HasHelmet)
 			Color = ArmorWithHelmetColor;
@@ -453,7 +453,7 @@ namespace Render
 
 		DrawList->AddRect(RectPos,
 			{ RectPos.x + RectSize.x,RectPos.y + RectSize.y },
-			FrameColor, 0, 15, 1);
+			FrameColor, 0.f, 1.f, ImDrawFlags_RoundCornersAll);
 
 		if (ShowNum)
 		{
@@ -481,7 +481,7 @@ namespace Render
 
 		DrawList->AddRectFilled(RectPos,
 			{ RectPos.x + RectSize.x,RectPos.y + RectSize.y },
-			BackGroundColor, 5, 15);
+			BackGroundColor, 5, ImDrawFlags_RoundCornersAll);
 
 		DrawList->AddRectFilled(RectPos,
 			{ RectPos.x + Width,RectPos.y + RectSize.y },
@@ -489,7 +489,7 @@ namespace Render
 
 		DrawList->AddRect(RectPos,
 			{ RectPos.x + RectSize.x,RectPos.y + RectSize.y },
-			FrameColor, 0, 15, 1);
+			FrameColor, 0.f, 1.f, ImDrawFlags_RoundCornersAll);
 	}
 
 	ImColor HealthBar::Mix(ImColor Col_1, ImColor Col_2, float t)

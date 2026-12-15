@@ -259,6 +259,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="a2x\buttons.hpp" />
+    <ClInclude Include="a2x\client_dll.hpp" />
+    <ClInclude Include="a2x\offsets.hpp" />
     <ClInclude Include="Features\Aimbot\Ragebot.hpp" />
     <ClInclude Include="Bone.h" />
     <ClInclude Include="Cheats.h" />
