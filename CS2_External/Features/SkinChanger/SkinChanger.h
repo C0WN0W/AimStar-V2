@@ -73,7 +73,7 @@ namespace SkinChanger
 
 		return GroupMask;
 	}
-
+	/* Not available
 	inline DWORD64 GetViewModelServices(const CEntity& LocalPlayer)
 	{
 		DWORD64 ViewModelServices;
@@ -88,7 +88,7 @@ namespace SkinChanger
 		ProcessMgr.ReadMemory(ViewModelServices + Offset::CCSPlayer_ViewModelServices.m_hViewModel, ViewHandle);
 
 		return ViewHandle;
-	}
+	}*/
 
 	inline void SetWeaponSkin(int weaponID, DWORD64 weapon, DWORD64 weaponGameSceneNode, int MeshGroupMask);
 	extern void Run(const CEntity& LocalPlayer, CGame Game);

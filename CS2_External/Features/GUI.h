@@ -367,40 +367,40 @@ namespace GUI
 			if (ImGui::IsItemClicked()) {
 				MenuConfig::WCS.MenuPage = 0;
 			}
-			ImGui::GetWindowDrawList()->AddRect(
+					ImGui::GetWindowDrawList()->AddRect(
 				ImVec2(MenuConfig::WCS.Button1Pos.x + ImGui::GetWindowPos().x, MenuConfig::WCS.Button1Pos.y + ImGui::GetWindowPos().y), 
 				ImVec2(MenuConfig::WCS.Button1Pos.x + buttonW + ImGui::GetWindowPos().x, MenuConfig::WCS.Button1Pos.y + buttonH + ImGui::GetWindowPos().y), 
-				BorderColor, 5.f, ImDrawFlags_RoundCornersAll, 2.f);
+						BorderColor, 5.f, 2.f, ImDrawFlags_RoundCornersAll);
 			
 			ImGui::SetCursorPos(MenuConfig::WCS.Button2Pos);
 			ImGui::Image((void*)MenuButton2, ImVec2(buttonW, buttonH));
 			if (ImGui::IsItemClicked()) {
 				MenuConfig::WCS.MenuPage = 1;
 			}
-			ImGui::GetWindowDrawList()->AddRect(
+					ImGui::GetWindowDrawList()->AddRect(
 				ImVec2(MenuConfig::WCS.Button2Pos.x + ImGui::GetWindowPos().x, MenuConfig::WCS.Button2Pos.y + ImGui::GetWindowPos().y),
 				ImVec2(MenuConfig::WCS.Button2Pos.x + buttonW + ImGui::GetWindowPos().x, MenuConfig::WCS.Button2Pos.y + buttonH + ImGui::GetWindowPos().y),
-				BorderColor, 5.f, ImDrawFlags_RoundCornersAll, 2.f);
+						BorderColor, 5.f, 2.f, ImDrawFlags_RoundCornersAll);
 
 			ImGui::SetCursorPos(MenuConfig::WCS.Button3Pos);
 			ImGui::Image((void*)MenuButton3, ImVec2(buttonW, buttonH));
 			if (ImGui::IsItemClicked()) {
 				MenuConfig::WCS.MenuPage = 2;
 			}
-			ImGui::GetWindowDrawList()->AddRect(
+				ImGui::GetWindowDrawList()->AddRect(
 				ImVec2(MenuConfig::WCS.Button3Pos.x + ImGui::GetWindowPos().x, MenuConfig::WCS.Button3Pos.y + ImGui::GetWindowPos().y),
 				ImVec2(MenuConfig::WCS.Button3Pos.x + buttonW + ImGui::GetWindowPos().x, MenuConfig::WCS.Button3Pos.y + buttonH + ImGui::GetWindowPos().y),
-				BorderColor, 5.f, ImDrawFlags_RoundCornersAll, 2.f);
+					BorderColor, 5.f, 2.f, ImDrawFlags_RoundCornersAll);
 
 			ImGui::SetCursorPos(MenuConfig::WCS.Button4Pos);
 			ImGui::Image((void*)MenuButton4, ImVec2(buttonW, buttonH));
 			if (ImGui::IsItemClicked()) {
 				MenuConfig::WCS.MenuPage = 3;
 			}
-			ImGui::GetWindowDrawList()->AddRect(
+				ImGui::GetWindowDrawList()->AddRect(
 				ImVec2(MenuConfig::WCS.Button4Pos.x + ImGui::GetWindowPos().x, MenuConfig::WCS.Button4Pos.y + ImGui::GetWindowPos().y),
 				ImVec2(MenuConfig::WCS.Button4Pos.x + buttonW + ImGui::GetWindowPos().x, MenuConfig::WCS.Button4Pos.y + buttonH + ImGui::GetWindowPos().y),
-				BorderColor, 5.f, ImDrawFlags_RoundCornersAll, 2.f);
+					BorderColor, 5.f, 2.f, ImDrawFlags_RoundCornersAll);
 
 			// User info
 			ImColor BgCol = ImGui::GetStyleColorVec4(ImGuiCol_ChildBg);
@@ -1080,7 +1080,7 @@ namespace GUI
 
 	}
 		ImGui::End();
-		ImGui::PopStyleColor();
+		//ImGui::PopStyleColor();
 
 		LoadDefaultConfig();
 	}

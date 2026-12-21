@@ -198,6 +198,9 @@
     <ClInclude Include="Utils\Ext-Time.hpp" />
     <ClInclude Include="Utils\BytesManager.h" />
     <ClInclude Include="Features\Aimbot\SilentAim.hpp" />
+    <ClInclude Include="a2x\buttons.hpp" />
+    <ClInclude Include="a2x\client_dll.hpp" />
+    <ClInclude Include="a2x\offsets.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="OS-ImGui\imgui\imgui.cpp">

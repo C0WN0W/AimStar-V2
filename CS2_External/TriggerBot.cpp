@@ -38,7 +38,7 @@ void TriggerBot::Run(const CEntity& LocalEntity)
 	if (ListEntry == 0)
 		return;
 
-	if (!ProcessMgr.ReadMemory<DWORD64>(ListEntry + 0x78 * (uHandle & 0x1FF), PawnAddress))
+	if (!ProcessMgr.ReadMemory<DWORD64>(ListEntry + 0x70 * (uHandle & 0x1FF), PawnAddress))
 		return;
 
 	if (!Entity.UpdatePawn(PawnAddress))

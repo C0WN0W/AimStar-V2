@@ -1566,7 +1566,100 @@ void ImDrawList::AddQuad(const ImVec2& p1, const ImVec2& p2, const ImVec2& p3, c
     PathLineTo(p4);
     PathStroke(col, thickness, ImDrawFlags_Closed);
 }
+void ImDrawList::AddRectFilledMultiColorRounded(
+    const ImVec2& p_min, const ImVec2& p_max,
+    ImU32 col_upr_left, ImU32 col_upr_right,
+    ImU32 col_bot_right, ImU32 col_bot_left,
+    float rounding, ImDrawFlags rounding_corners)
+{
+    if (p_min.x >= p_max.x || p_min.y >= p_max.y)
+        return;
 
+    const float width = p_max.x - p_min.x;
+    const float height = p_max.y - p_min.y;
+
+    // 半径不能超过短边的一半，否则四角圆弧会重叠
+    rounding = ImClamp(rounding, 0.0f, ImMin(width, height) * 0.5f);
+
+    const float r_tl = (rounding_corners & ImDrawFlags_RoundCornersTopLeft) ? rounding : 0.0f;
+    const float r_tr = (rounding_corners & ImDrawFlags_RoundCornersTopRight) ? rounding : 0.0f;
+    const float r_br = (rounding_corners & ImDrawFlags_RoundCornersBottomRight) ? rounding : 0.0f;
+    const float r_bl = (rounding_corners & ImDrawFlags_RoundCornersBottomLeft) ? rounding : 0.0f;
+
+    // 四角颜色转 float4，便于逐通道插值
+    const ImVec4 cl = ImGui::ColorConvertU32ToFloat4(col_upr_left);
+    const ImVec4 cr = ImGui::ColorConvertU32ToFloat4(col_upr_right);
+    const ImVec4 br = ImGui::ColorConvertU32ToFloat4(col_bot_right);
+    const ImVec4 bl = ImGui::ColorConvertU32ToFloat4(col_bot_left);
+
+    const float inv_w = 1.0f / width;
+    const float inv_h = 1.0f / height;
+
+    // 在矩形内的任意点求四角双线性插值颜色
+    auto color_at = [&](const ImVec2& p) -> ImU32 {
+        const float u = (p.x - p_min.x) * inv_w;
+        const float v = (p.y - p_min.y) * inv_h;
+        auto lerp4 = [](const ImVec4& a, const ImVec4& b, float t) {
+            return ImVec4(a.x + (b.x - a.x) * t,
+                a.y + (b.y - a.y) * t,
+                a.z + (b.z - a.z) * t,
+                a.w + (b.w - a.w) * t);
+            };
+        const ImVec4 top = lerp4(cl, cr, u);
+        const ImVec4 bottom = lerp4(bl, br, u);
+        return ImGui::ColorConvertFloat4ToU32(lerp4(top, bottom, v));
+        };
+
+    // ---- 构建轮廓顶点（顺时针：左上 → 右上 → 右下 → 左下）----
+    ImVector<ImVec2> pts;
+    pts.reserve(4 * 10);
+
+    const int arc_seg = 8; // 每段 90° 弧的细分数
+
+    auto add_arc = [&](const ImVec2& c, float r, float a0, float a1) {
+        for (int i = 0; i <= arc_seg; ++i) {
+            const float a = a0 + (a1 - a0) * ((float)i / (float)arc_seg);
+            pts.push_back(ImVec2(c.x + cosf(a) * r, c.y + sinf(a) * r));
+        }
+        };
+
+    // 左上弧：π → 1.5π
+    if (r_tl > 0.0f) add_arc(ImVec2(p_min.x + r_tl, p_min.y + r_tl), r_tl, IM_PI, IM_PI * 1.5f);
+    else             pts.push_back(p_min);
+
+    // 右上弧：1.5π → 2π
+    if (r_tr > 0.0f) add_arc(ImVec2(p_max.x - r_tr, p_min.y + r_tr), r_tr, IM_PI * 1.5f, IM_PI * 2.0f);
+    else             pts.push_back(ImVec2(p_max.x, p_min.y));
+
+    // 右下弧：0 → 0.5π
+    if (r_br > 0.0f) add_arc(ImVec2(p_max.x - r_br, p_max.y - r_br), r_br, 0.0f, IM_PI * 0.5f);
+    else             pts.push_back(p_max);
+
+    // 左下弧：0.5π → π
+    if (r_bl > 0.0f) add_arc(ImVec2(p_min.x + r_bl, p_max.y - r_bl), r_bl, IM_PI * 0.5f, IM_PI);
+    else             pts.push_back(ImVec2(p_min.x, p_max.y));
+
+    const int n = pts.Size;
+    if (n < 3) return;
+
+    // ---- 以矩形中心为扇心提交三角形扇 ----
+    const ImVec2 uv = _Data->TexUvWhitePixel;
+    const ImVec2 center((p_min.x + p_max.x) * 0.5f, (p_min.y + p_max.y) * 0.5f);
+
+    PrimReserve(n * 3, n + 1);
+    const ImDrawIdx base = _VtxCurrentIdx;
+
+    PrimWriteVtx(center, uv, color_at(center));
+    for (int i = 0; i < n; ++i)
+        PrimWriteVtx(pts[i], uv, color_at(pts[i]));
+
+    for (int i = 0; i < n; ++i) {
+        const int next = (i + 1) % n;
+        PrimWriteIdx((ImDrawIdx)(base));
+        PrimWriteIdx((ImDrawIdx)(base + 1 + i));
+        PrimWriteIdx((ImDrawIdx)(base + 1 + next));
+    }
+}
 void ImDrawList::AddQuadFilled(const ImVec2& p1, const ImVec2& p2, const ImVec2& p3, const ImVec2& p4, ImU32 col)
 {
     if ((col & IM_COL32_A_MASK) == 0)
@@ -1606,7 +1699,7 @@ void ImDrawList::AddCircle(const ImVec2& center, float radius, ImU32 col, int nu
     if ((col & IM_COL32_A_MASK) == 0 || radius < 0.5f)
         return;
 
-    if (num_segments <= 0)
+    if (ImDrawFlags_None <= 0)
     {
         // Use arc with automatic segment count
         _PathArcToFastEx(center, radius - 0.5f, 0, IM_DRAWLIST_ARCFAST_SAMPLE_MAX, 0);
@@ -1622,7 +1715,7 @@ void ImDrawList::AddCircle(const ImVec2& center, float radius, ImU32 col, int nu
         PathArcTo(center, radius - 0.5f, 0.0f, a_max, num_segments - 1);
     }
 
-    PathStroke(col, thickness, ImDrawFlags_Closed);
+    PathStroke(col, 1.0f, ImDrawFlags_Closed);
 }
 
 void ImDrawList::AddCircleFilled(const ImVec2& center, float radius, ImU32 col, int num_segments)
@@ -1630,7 +1723,7 @@ void ImDrawList::AddCircleFilled(const ImVec2& center, float radius, ImU32 col, 
     if ((col & IM_COL32_A_MASK) == 0 || radius < 0.5f)
         return;
 
-    if (num_segments <= 0)
+    if (ImDrawFlags_None <= 0)
     {
         // Use arc with automatic segment count
         _PathArcToFastEx(center, radius, 0, IM_DRAWLIST_ARCFAST_SAMPLE_MAX, 0);

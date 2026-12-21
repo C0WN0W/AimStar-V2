@@ -294,7 +294,7 @@ void Cheats::Run() noexcept
 			DWORD64 EntityAddress = 0;
 			if (BruteC < 64)
 				BruteC++;
-			if (!ProcessMgr.ReadMemory<DWORD64>(gGame.GetEntityListEntry() + (i + 1) * 0x78, EntityAddress))
+			if (!ProcessMgr.ReadMemory<DWORD64>(gGame.GetEntityListEntry() + (i + 1) * 0x70, EntityAddress))
 				continue;
 			if (EntityAddress == LocalEntity.Controller.Address)
 			{
