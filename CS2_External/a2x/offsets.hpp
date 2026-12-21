@@ -1,5 +1,5 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-11-30 07:00:55.211819200 UTC
+// 2026-12-20 14:48:12.295807400 UTC
 
 #pragma once
 
@@ -11,8 +11,8 @@ namespace cs2_dumper {
         // Module: client.dll
         namespace client_dll {
             constexpr std::ptrdiff_t dwCSGOInput = 0x2574560;
-            constexpr std::ptrdiff_t dwEntityList = 0x27145B0;
-            constexpr std::ptrdiff_t dwGameEntitySystem = 0x27145B0;
+            constexpr std::ptrdiff_t dwEntityList = 0x2714590;
+            constexpr std::ptrdiff_t dwGameEntitySystem = 0x2714590;
             constexpr std::ptrdiff_t dwGameEntitySystem_highestEntityIndex = 0x2120;
             constexpr std::ptrdiff_t dwGameRules = 0x255E3F8;
             constexpr std::ptrdiff_t dwGlobalVars = 0x222AAD0;
@@ -31,7 +31,7 @@ namespace cs2_dumper {
         }
         // Module: engine2.dll
         namespace engine2_dll {
-            constexpr std::ptrdiff_t dwBuildNumber = 0x6B2D1C;
+            constexpr std::ptrdiff_t dwBuildNumber = 0x6B2D18;
             constexpr std::ptrdiff_t dwNetworkGameClient = 0x9AFB70;
             constexpr std::ptrdiff_t dwNetworkGameClient_clientTickCount = 0x398;
             constexpr std::ptrdiff_t dwNetworkGameClient_deltaTick = 0x24C;
@@ -40,8 +40,8 @@ namespace cs2_dumper {
             constexpr std::ptrdiff_t dwNetworkGameClient_maxClients = 0x240;
             constexpr std::ptrdiff_t dwNetworkGameClient_serverTickCount = 0x24C;
             constexpr std::ptrdiff_t dwNetworkGameClient_signOnState = 0x230;
-            constexpr std::ptrdiff_t dwWindowHeight = 0x9B42D4;
-            constexpr std::ptrdiff_t dwWindowWidth = 0x9B42D0;
+            constexpr std::ptrdiff_t dwWindowHeight = 0x9B42DC;
+            constexpr std::ptrdiff_t dwWindowWidth = 0x9B42D8;
         }
         // Module: inputsystem.dll
         namespace inputsystem_dll {
@@ -53,7 +53,7 @@ namespace cs2_dumper {
         }
         // Module: soundsystem.dll
         namespace soundsystem_dll {
-            constexpr std::ptrdiff_t dwSoundSystem = 0x532470;
+            constexpr std::ptrdiff_t dwSoundSystem = 0x532440;
             constexpr std::ptrdiff_t dwSoundSystem_engineViewData = 0x6C;
         }
     }
