@@ -115,10 +115,8 @@ namespace Offset
 		DWORD m_pViewModelServices = 0;		//先通过编译
 		//DWORD m_pClippingWeapon = cs2_dumper::schemas::client_dll::C_CSPlayerPawnBase::m_pClippingWeapon;		// C_CSWeaponBase* 	Not available!
 		DWORD m_pClippingWeapon = 0;//先通过编译
-		//DWORD m_angEyeAngles = cs2_dumper::schemas::client_dll::C_CSPlayerPawnBase::m_angEyeAngles;	Not available!
-		DWORD m_angEyeAngles = 0;	//先通过编译
-		//DWORD m_vecLastClipCameraPos = cs2_dumper::schemas::client_dll::C_CSPlayerPawnBase::m_vecLastClipCameraPos;	Not available!
-		DWORD m_vecLastClipCameraPos = 0;	//先通过编译
+		DWORD m_angEyeAngles = cs2_dumper::schemas::client_dll::C_CSPlayerPawn::m_angEyeAngles;	//TODO m_angEyeAngles moved to C_CSPlayerPawn
+		DWORD m_vecLastClipCameraPos = cs2_dumper::schemas::client_dll::C_BasePlayerPawn::m_vecLastCameraSetupLocalOrigin;	//m_vecLastClipCameraPos Not available!
 		DWORD m_flFlashMaxAlpha = cs2_dumper::schemas::client_dll::C_CSPlayerPawnBase::m_flFlashMaxAlpha;
 		DWORD m_flFlashOverlayAlpha = cs2_dumper::schemas::client_dll::C_CSPlayerPawnBase::m_flFlashOverlayAlpha;
 		DWORD m_flFlashDuration = cs2_dumper::schemas::client_dll::C_CSPlayerPawnBase::m_flFlashDuration;
@@ -227,7 +225,8 @@ namespace Offset
 	
 	struct 
 	{
-		DWORD BoneArray = 0x1F0; // NO NO NO... Just a hard coding. // cs2_dumper::schemas::client_dll::CSkeletonInstance::m_modelState + cs2_dumper::schemas::client_dll::CGameSceneNode::m_vecOrigin;//cs2_dumper::schemas::client_dll::CGameSceneNode::m_vecOrigin;				// CSkeletonInstance_::m_modelState + CGameSceneNode_::m_vecOrigin
+		//DWORD BoneArray = 0x1F0; // cs2_dumper::schemas::client_dll::CSkeletonInstance::m_modelState + cs2_dumper::schemas::client_dll::CGameSceneNode::m_vecOrigin;//cs2_dumper::schemas::client_dll::CGameSceneNode::m_vecOrigin;				// CSkeletonInstance_::m_modelState + CGameSceneNode_::m_vecOrigin
+		DWORD BoneArray = 0x140 + cs2_dumper::schemas::client_dll::CBodyComponentSkeletonInstance::m_skeletonInstance;
 	} Pawn;
 	
 	bool UpdateOffsets();
